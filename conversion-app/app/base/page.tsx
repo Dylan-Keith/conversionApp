@@ -1,3 +1,5 @@
+"use client";
+
 import "./base.css";
 import { useState } from "react";
 import type { FormEvent } from "react";
