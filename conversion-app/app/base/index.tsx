@@ -1,5 +1,6 @@
 import "./base.css";
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { units, prefix, calculate } from "../fullUnit";
 
 
@@ -9,9 +10,9 @@ export default function Base() {
     const [value, setValue] = useState("");
     const [originalUnit, setOriginalUnit] = useState("Base");
     const [targetUnit, setTargetUnit] = useState("c");
-    const [result, setResult] = useState(null);
+    const [result, setResult] = useState<number | null>(null);
 
-    function handleCalculate(e) {
+    function handleCalculate(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
         const answer = calculate(value, originalUnit, targetUnit);
@@ -76,7 +77,7 @@ return(
                     <select
                         value={targetUnit}
                         onChange={(e) => setTargetUnit(e.target.value)}>
-                            {Object.keys(units).map((unit) => (
+                            {(Object.keys(units) as Array<keyof typeof units>).map((unit) => (
                                 <option key={unit} value={unit}>
                                     {prefix[unit] || "Base"}
                                 </option>
@@ -85,22 +86,22 @@ return(
 
                     <button type="submit">Calculate</button>
 
-                    {result != null && (
+                    {result !== null && (
                         <p>Result: {result}</p>
                     )}
 
                 </form>
             )}
 
-            {category == "Distance" && (
+            {category === "Distance" && (
                 <h2>Distance Conversion Options</h2>
             )}
 
-            {category == "ROC" && (
+            {category === "ROC" && (
                 <h2>ROC Conversion Options</h2>
             )}
 
-            {category == "Temperature" && (
+            {category === "Temperature" && (
                 <h2>Temperature Conversion Options</h2>
             )}
         </div>
