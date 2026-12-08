@@ -34,4 +34,9 @@ const prefix = {
     P: "peta"
 };
 
-export { units, prefix };
+function calculate(originalValue, originalUnit, targetUnit) {
+    return Number(originalValue) *
+        (units[originalUnit] / units[targetUnit]);
+}
+
+export { units, prefix, calculate };

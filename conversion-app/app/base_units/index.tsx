@@ -1,18 +1,22 @@
-import { fullUnit } from "react";
+import "./base.css";
+import { useState } from "react";
+import { units, prefix, calculate } from "../fullUnit";
 
 
 export default function Base() {
-    const [units, prefix] = fullUnit("");
 
+    const [category, setCategory] = useState("");
+    const [value, setValue] = useState("");
+    const [originalUnit, setOriginalUnit] = useState("Base");
+    const [targetUnit, setTargetUnit] = useState("c");
+    const [result, setResult] = useState(null);
 
-function calculate(e) {
-    e.preventDefault();
-    alert("You entered: " + value);
-}
+    function handleCalculate(e) {
+        e.preventDefault();
 
-function option(){
-
-}
+        const answer = calculate(value, originalUnit, targetUnit);
+        setResult(answer);
+    }
 
 return(
     <div>
@@ -20,22 +24,86 @@ return(
             <h1>Basic unit conversion</h1>
 
             <nav>
-                <ul>
-                    <li>Time
-                        <ul>
-                            <li>
-                                Seconds
-                            </li>
-                        </ul>
+                <ul className="nav-menu">
+                    <li>
+                        <button onClick={() => setCategory("Time")}>
+                            Time
+                        </button>
+                    </li>
+                    <li>
+                        <button onClick={() => setCategory("Distance")}>
+                            Distance
+                        </button>
+                    </li>
+                    <li>
+                        <button onClick={() => setCategory("ROC")}>
+                            ROC
+                        </button>
+                    </li>
+                    <li>
+                        <button onClick={() => setCategory("Temperature")}>
+                            Temperature
+                        </button>
                     </li>
                 </ul>
             </nav>
 
-        <form onSubmit={calculate}>
-            <label htmlFor=""></label>
-            <input type="number"/> 
-        </form>
+        {/* User Options */}
 
+        <div id="user_options">
+            {category === "" && (
+            <p>Select a conversion category</p>
+            )}
+
+            {category === "Time" && (
+                <form onSubmit={handleCalculate}>
+                    <h2>Time Conversion</h2>
+                    <label>Enter your value:</label>
+                    <input
+                        type="number"
+                        value={value}
+                        onChange={(e) => setValue(e.target.value)}
+                    />
+
+                    <label>Convert from:</label>
+                    <select
+                        value={originalUnit}
+                        onChange={(e) => setOriginalUnit(e.target.value)}>
+                            <option value="Base">Base (seconds)</option>
+                        </select>
+
+                    <label>Convert to:</label>
+                    <select
+                        value={targetUnit}
+                        onChange={(e) => setTargetUnit(e.target.value)}>
+                            {Object.keys(units).map((unit) => (
+                                <option key={unit} value={unit}>
+                                    {prefix[unit] || "Base"}
+                                </option>
+                            ))}
+                        </select>
+
+                    <button type="submit">Calculate</button>
+
+                    {result != null && (
+                        <p>Result: {result}</p>
+                    )}
+
+                </form>
+            )}
+
+            {category == "Distance" && (
+                <h2>Distance Conversion Options</h2>
+            )}
+
+            {category == "ROC" && (
+                <h2>ROC Conversion Options</h2>
+            )}
+
+            {category == "Temperature" && (
+                <h2>Temperature Conversion Options</h2>
+            )}
+        </div>
         </main>
     </div>
 );
