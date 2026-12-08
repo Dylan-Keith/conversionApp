@@ -1,3 +1,6 @@
+// This is for one foot at 1 meter
+const foot = 3.2808399;
+
 const units = {
     f: 0.000000000000001,
     p: 0.000000000001,
