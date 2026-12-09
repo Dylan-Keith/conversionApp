@@ -85,18 +85,7 @@ return(
             {category === "Time" && (
                 <form onSubmit={handleCalculate}>
                     <h2>Time Conversion</h2>
-                    <label>Which value do you need:</label>
-                    <select
-                        id="mainUnit"
-                        value={timeUnit}
-                        onChange={(e) => setTimeUnit(e.target.value)}
-                    >
-                        <option value="second" id="s">Seconds</option>
-                        <option value="hour" id="hr">Hours</option>
-                        <option value="minutes" id="min">Minutes</option>
-                        <option value="day" id="day">Days</option>
-                    </select>
-
+                    
                     <label>Enter your value:</label>
                     <input
                         type="number"
@@ -109,12 +98,14 @@ return(
                         value={originalUnit}
                         onChange={(e) => setOriginalUnit(e.target.value)}>
                             <option value="Base">Base (seconds)</option>
+                            <option value="minutes">Minutes</option>
+                            <option value="hours">Hours</option>
                         </select>
 
                     <label>Convert to:</label>
                     <select
-                        value={targetUnit}
-                        onChange={(e) => setTargetUnit(e.target.value)}>
+                        value={timeUnit}
+                        onChange={(e) => setTimeUnit(e.target.value)}>
                             {(Object.keys(units) as Array<keyof typeof units>).map((unit) => (
                                 <option key={unit} value={unit}>
                                     {prefix[unit] || "Base"}
@@ -143,7 +134,7 @@ return(
                     >
 
                         <option value="meter">Meters</option>
-                        <option value="second" id="s">Imperial</option>
+                        <option value="" id="s">Imperial</option>
                         <option value="hour" id="hr">Nautical Units</option>
 
                     </select>
