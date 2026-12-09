@@ -1,0 +1,81 @@
+"use client";
+
+import React, { useState } from "react";
+
+import '../currency.js';
+import { convertCurrency, cur_types } from '../currency.js';
+//import { useState } from "react";
+
+
+
+export default function Currency() {
+    //let from_currency = "";
+    //let to_currency = "";
+
+    function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        const formData = new FormData(e.target);
+    
+    // Convert all form fields into a plain JS object
+        const data = Object.fromEntries(formData.entries());
+
+        console.log(data);
+
+        convertCurrency(data.value, data.from_currency, data.to_currency);
+
+        //const from_currency = (document.querySelector('[name="from_currency"]') as HTMLSelectElement).value;
+        //const to_currency = (document.querySelector('[name="to_currency"]') as HTMLSelectElement).value;
+        //const value = (document.querySelector('[name="value"]') as HTMLInputElement).value;
+        //convertCurrency(value, from_currency, to_currency);
+    }
+
+return(
+    <div>
+        <main>
+            <h1>Basic Currency conversion</h1>
+
+            <form onSubmit={handleSubmit}>
+                
+
+                <label>Convert From:</label>
+                    <select name="from_currency">
+                        {Object.entries(cur_types).map(([value, label]) => (
+                            <option key={value} value={value}>
+                                {label}
+                            </option>
+                        ))}
+
+
+                    </select>
+
+                <label>Convert to:</label>
+                    <select name="to_currency">
+                        {Object.entries(cur_types).map(([value, label]) => (
+                            <option key={value} value={value}>
+                                {label}
+                            </option>
+                        ))}
+                    </select>
+
+                        <br />
+                <label>Enter your value:</label>
+                <input type="number" name="value" />
+
+                    <br />
+                {/* <button type="submit" onClick={() => convertCurrency(
+                    document.querySelector('[name="value"]').value,
+                    document.querySelector('[name="from_currency"]').value,
+                    document.querySelector('[name="to_currency"]').value
+                )}> */}
+                <button type="submit">
+                    Calculate
+                </button>
+            </form>
+
+            <p id="result"></p>
+
+        </main>
+    </div>
+);
+}
