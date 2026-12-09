@@ -2,6 +2,10 @@
 
 import React, { useState } from "react";
 
+import "../base/base.css";
+import "./currency.css";
+
+
 import '../currency.js';
 import { convertCurrency, cur_types } from '../currency.js';
 //import { useState } from "react";
@@ -32,14 +36,14 @@ export default function Currency() {
 
 return(
     <div>
-        <main>
-            <h1>Basic Currency conversion</h1>
+        <main id="main">
+            <h1>Basic Currency Conversion</h1>
 
             <form onSubmit={handleSubmit}>
                 
 
-                <label>Convert From:</label>
-                    <select name="from_currency">
+                <label>Convert From: </label>
+                    <select name="from_currency" className="hover-effect">
                         {Object.entries(cur_types).map(([value, label]) => (
                             <option key={value} value={value}>
                                 {label}
@@ -49,8 +53,8 @@ return(
 
                     </select>
 
-                <label>Convert to:</label>
-                    <select name="to_currency">
+                <label>Convert to: </label>
+                    <select name="to_currency" className="hover-effect">
                         {Object.entries(cur_types).map(([value, label]) => (
                             <option key={value} value={value}>
                                 {label}
@@ -59,15 +63,11 @@ return(
                     </select>
 
                         <br />
-                <label>Enter your value:</label>
+                <label>Enter your value: </label>
                 <input type="number" name="value" />
 
                     <br />
-                {/* <button type="submit" onClick={() => convertCurrency(
-                    document.querySelector('[name="value"]').value,
-                    document.querySelector('[name="from_currency"]').value,
-                    document.querySelector('[name="to_currency"]').value
-                )}> */}
+                
                 <button type="submit">
                     Calculate
                 </button>

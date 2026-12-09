@@ -1,12 +1,11 @@
 
 export const cur_types = {
-    aus: 'Australian Dollar',
+    usd: 'United States Dollar',
     cad: 'Canadian Dollar',
     eur: 'Euro',
     gbp: 'British Pound',
     inr: 'Indian Rupee',
     jpy: 'Japanese Yen',
-    usd: 'United States Dollar'
 }
 
 export function convertCurrency(value, fromCurrency, toCurrency) {
@@ -45,7 +44,7 @@ export function convertCurrency(value, fromCurrency, toCurrency) {
         //result.value = result;
 
         result.then((r) => {
-            result_element.innerHTML += "\nResult: " + r + " " + cur_types[toCurrency];
+            result_element.innerHTML += "<br />Result: " + r + " " + cur_types[toCurrency];
         });
 
         //result_element.innerHTML += "Result: " + result + " " + cur_types[toCurrency];
@@ -54,3 +53,10 @@ export function convertCurrency(value, fromCurrency, toCurrency) {
     }
 
 };
+
+
+
+
+
+
+
