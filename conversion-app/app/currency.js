@@ -6,6 +6,8 @@ export const cur_types = {
     gbp: 'British Pound',
     inr: 'Indian Rupee',
     jpy: 'Japanese Yen',
+    cny: 'Chinese Yuan',
+    chf: 'Swiss Franc'
 }
 
 export function convertCurrency(value, fromCurrency, toCurrency) {
@@ -51,6 +53,12 @@ export function convertCurrency(value, fromCurrency, toCurrency) {
 
 
     }
+
+};
+
+export function locateCurrency(lat, long){
+    //based on geopin, returned from the system.
+
 
 };
 

@@ -10,6 +10,10 @@ import '../currency.js';
 import { convertCurrency, cur_types } from '../currency.js';
 //import { useState } from "react";
 
+// import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+// import Locator from './Locator/page.js';
+
+import { useRouter } from "next/navigation";
 
 
 export default function Currency() {
@@ -34,8 +38,13 @@ export default function Currency() {
         //convertCurrency(value, from_currency, to_currency);
     }
 
+    const router = useRouter();
+
+
+
 return(
     <div>
+        <div id="redirect"><button id="redirect-btn" onClick={() => router.push("/currency/Locator")}>Location_based</button></div>
         <main id="main">
             <h1>Basic Currency Conversion</h1>
 
