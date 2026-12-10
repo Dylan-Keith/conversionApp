@@ -7,7 +7,9 @@ export const cur_types = {
     inr: 'Indian Rupee',
     jpy: 'Japanese Yen',
     cny: 'Chinese Yuan',
-    chf: 'Swiss Franc'
+    chf: 'Swiss Franc',
+    XAU: 'Gold',
+    XAG: 'Silver'
 }
 
 export function convertCurrency(value, fromCurrency, toCurrency) {

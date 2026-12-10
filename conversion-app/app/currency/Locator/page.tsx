@@ -50,7 +50,10 @@ return(
         <div id="redirect"><button id="redirect-btn" onClick={() => router.push("../currency")}>Basic_conversion</button></div>
         <main id="main">
             <h1>Dynamic Currency Conversion</h1>
+            <h2>Choose Destination: </h2>
             <Map />
+            <div id="coords"><div id="destination"> </div><div id="latitude"> </div><div id="longitude"> </div></div>
+            <br />
             <form onSubmit={handleSubmit}>
                 
 
