@@ -9,7 +9,7 @@ export const equations = {
             time: "t"
         },
 
-        equation: "a = (Vf - Vi) / t"
+        equation: "a = \\frac{V_f - V_i}{t}"
     }
 };
 

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { constants } from "../constants"
 import { equations } from "../equations"
+import 'katex/dist/katex.min.css';
+import { InlineMath, BlockMath } from 'react-katex';
 
 export default function Equation() {
 
@@ -53,12 +55,12 @@ export default function Equation() {
                     <h2>{equations.acceleration.name}</h2>
 
                     <p>
-                        a = (V<sub>f</sub> - V<sub>i</sub>) / t
+                        <BlockMath math={equations.acceleration.equation} />
                     </p>
                 </div>
             )}
 
-        <button>Unit Conversions</button>
+        <button >Unit Conversions</button>
         </div>
     );
 }
