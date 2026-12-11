@@ -52,11 +52,20 @@ return(
             <h1>Dynamic Currency Conversion</h1>
             <h2>Choose Destination: </h2>
             <Map />
-            <div id="coords"><div id="destination"> </div><div id="latitude"> </div><div id="longitude"> </div></div>
+            <div id="mapControls">
+                <div id="coords">
+                    <div id="destination"> </div>
+                    <div id="latitude"> </div>
+                    <div id="longitude"> </div>
+                </div>
+                <button onClick={find_country}>Find Country</button>
+            </div>
+
             <br />
 
-            <button onClick={find_country}>Find Country</button>
             <br />
+
+            <div id="mainText">
 
             <form onSubmit={handleSubmit}>
                 
@@ -91,8 +100,10 @@ return(
                     Calculate
                 </button>
             </form>
-
-            <p id="result"></p>
+            
+            <div id="result_div"><p id="result"></p></div>
+            
+            </div>
 
         </main>
     </div>
