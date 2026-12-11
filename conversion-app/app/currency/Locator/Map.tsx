@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 import 'leaflet/dist/leaflet.css';
 import * as L from 'leaflet';
 
+import {autofill_currency} from '../../currency';
+
 let lat;
 let long;
 
@@ -31,7 +33,7 @@ export default function Map() {
         function onMapClick(e) {
             popup
                 .setLatLng(e.latlng)
-                .setContent("Current Destination" + e.latlng)
+                .setContent("Current Destination")
                 .openOn(map);
 
                 const cl_location = e.latlng
@@ -130,14 +132,22 @@ export function find_country(){
         };
 
         let country;
+        let country_code;
 
         fetch(`https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${long}&apiKey=38bee93e119b48b5a3c4c518428f2821`, requestOptions)
         .then(response => response.json())
         .then(result => {
             country = result.features[0].properties.country;
-            
+            country_code = result.features[0].properties.country_code;
+
+            if(country === undefined){
+                country = "The Seas";
+                country_code = 'seas';
+            }
             //console.log(country);
             modify_destination(country);
+            //console.log(country_code.toString());
+            autofill_currency(country_code.toString());
             //console.log(result);
 
         })
@@ -153,8 +163,10 @@ function modify_destination(country){
 
     let dest_text = coords.querySelector("#destination").innerHTML;
 
-    dest_text += country;
 
-    coords.querySelector("#destination").innerHTML = dest_text;
+    coords.querySelector("#destination").innerHTML = "Selected Destination: " + country;
+
 }
+
+
 

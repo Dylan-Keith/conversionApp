@@ -7,7 +7,7 @@ import "../currency.css";
 
 
 import '../../currency.js';
-import { convertCurrency, cur_types } from '../../currency.js';
+import { convertCurrencyDynamic, cur_types } from '../../currency.js';
 //import { useState } from "react";
 
 import Map from "./Map";
@@ -33,7 +33,7 @@ export default function Locator() {
 
         console.log(data);
 
-        convertCurrency(data.value, data.from_currency, data.to_currency);
+        convertCurrencyDynamic(data.value, data.from_currency, data.to_currency);
 
         //const from_currency = (document.querySelector('[name="from_currency"]') as HTMLSelectElement).value;
         //const to_currency = (document.querySelector('[name="to_currency"]') as HTMLSelectElement).value;
