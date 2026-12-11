@@ -27,16 +27,26 @@ export default function Equation() {
                     );
                 }}
             >
-                <option value="planck">
-                    {constants.planck.name}: {constants.planck.symbol} =
-                    {constants.planck.value} {constants.planck.unit}
-                </option>
-
-                <option value="speedOfLight">
-                    {constants.speedOfLight.name}: {constants.speedOfLight.symbol} =
-                    {constants.speedOfLight.value} {constants.speedOfLight.unit}
-                </option>
+                {Object.entries(constants).map(([key, constant]) => (
+                    <option key={key} value={key}>
+                        {constant.name}
+                    </option>
+                ))}
             </select>
+
+            {selectedConstants.map((key) => {
+                const constant = constants[key as keyof typeof constants];
+
+                return (
+                    <div key={key} className="constant-display">
+                        <h2>{constant.name}</h2>
+
+                        <BlockMath
+                            math={`${constant.symbol} = ${constant.value}\\;${constant.unit}`}
+                        />
+                    </div>
+                );
+            })}
 
             <label>Which equation would you like to use?</label>
 
