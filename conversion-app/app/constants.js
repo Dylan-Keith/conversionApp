@@ -18,6 +18,13 @@ const constants = {
         symbol: "G",
         value: 6.67430e-11,
         unit: "m³/(kg·s²)"
+    },
+
+    gravity: {
+        name: "gravity",
+        symbol: "g",
+        value: 9.8,
+        unit: "m/s²"
     }
 
     
