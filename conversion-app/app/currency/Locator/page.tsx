@@ -11,7 +11,7 @@ import { convertCurrency, cur_types } from '../../currency.js';
 //import { useState } from "react";
 
 import Map from "./Map";
-
+import {find_country} from "./Map";
 
 //import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 //import Locator from './Locator/page.js';
@@ -54,6 +54,10 @@ return(
             <Map />
             <div id="coords"><div id="destination"> </div><div id="latitude"> </div><div id="longitude"> </div></div>
             <br />
+
+            <button onClick={find_country}>Find Country</button>
+            <br />
+
             <form onSubmit={handleSubmit}>
                 
 
@@ -69,13 +73,13 @@ return(
                     </select>
 
                 <label>Convert to: </label>
-                    <select name="to_currency" className="hover-effect">
-                        {Object.entries(cur_types).map(([value, label]) => (
+                    <input type="text" name="to_currency" className="hover-effect">
+                        {/* {Object.entries(cur_types).map(([value, label]) => (
                             <option key={value} value={value}>
                                 {label}
                             </option>
-                        ))}
-                    </select>
+                        ))} */}
+                    </input>
 
                         <br />
                 <label>Enter your value: </label>

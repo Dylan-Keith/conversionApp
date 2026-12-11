@@ -58,11 +58,7 @@ export function convertCurrency(value, fromCurrency, toCurrency) {
 
 };
 
-export function locateCurrency(lat, long){
-    //based on geopin, returned from the system.
 
-
-};
 
 
 

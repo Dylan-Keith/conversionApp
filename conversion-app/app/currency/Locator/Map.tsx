@@ -94,6 +94,67 @@ function set_coords(lat: number, long: number){
     }
 
 
-
     return;
 }
+
+
+export function find_country(){
+
+    const coords = document.querySelector("#coords");
+    if(coords=== null){
+        console.log("Nothing selected yet.")
+        return;
+    }
+    else{
+
+        //get the values from the ids lat and long.
+        const lat_text = coords.querySelector ("#latitude")?.textContent;
+        const long_text = coords.querySelector("#longitude")?.textContent;
+
+        let lat = 0;
+        let long = 0;
+
+        console.log(lat_text.slice(8));
+        console.log(lat_text.slice(9));
+
+        lat = (parseFloat(lat_text.slice(8)));
+        long = (parseFloat(long_text.slice(9)));
+
+        console.log(lat);
+        console.log(long);
+
+        //const link = "http://api.geonames.org/countryCodeJSON?formatted=true&lat=47.03&lng=10.2&username=csci331t&style=full"
+
+        const requestOptions = {
+            method: 'GET',
+        };
+
+        let country;
+
+        fetch(`https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${long}&apiKey=38bee93e119b48b5a3c4c518428f2821`, requestOptions)
+        .then(response => response.json())
+        .then(result => {
+            country = result.features[0].properties.country;
+            
+            //console.log(country);
+            modify_destination(country);
+            //console.log(result);
+
+        })
+        .catch(error => console.log('error', error));
+
+
+    }
+
+}
+
+function modify_destination(country){
+    const coords = document.querySelector("#coords");
+
+    let dest_text = coords.querySelector("#destination").innerHTML;
+
+    dest_text += country;
+
+    coords.querySelector("#destination").innerHTML = dest_text;
+}
+

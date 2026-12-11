@@ -56,3 +56,20 @@ button{
     justify-content: center;
     height: 100vh;
 }
+#coords{
+    min-width: 400px;
+    max-width:700px;
+}
+#destination{
+    padding-top:5px;
+    font-size: 1.5rem;
+}
+#longitude{
+    color:grey;
+}
+#latitude{
+    color:grey;
+}
+
+
+
