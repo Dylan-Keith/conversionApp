@@ -1,0 +1,91 @@
+body{
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    Color: #000000;
+    font-size: 2rem;
+
+}
+h2{
+    font-size: 1.5rem;
+}
+
+
+select{
+    width: auto;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+select.hover-effect:hover {
+    background-color: #f0f0f0;
+}
+
+input{
+    width: auto;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+button{
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #007bff;
+    color: #fff;
+    cursor: pointer;
+}
+
+#result{
+    padding: 10px;
+    font-size: 2rem;
+    width: 600px;
+}
+
+#main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+}
+#mainText{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:center;
+    padding-bottom: 2rem;
+}
+#mapControls{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:center;
+    height: 5rem;
+}
+#coords{
+    min-width: 400px;
+    max-width:700px;
+}
+#destination{
+    padding-top:5px;
+    font-size: 1.5rem;
+}
+#longitude{
+    color:grey;
+}
+#latitude{
+    color:grey;
+}
+
+
+

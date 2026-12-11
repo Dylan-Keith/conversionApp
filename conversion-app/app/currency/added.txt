@@ -1,0 +1,9 @@
+npm install react-router-dom
+
+npm install 
+
+npm install react react-dom
+
+npm install leaflet@2.0.0-beta.6
+
+npm i country-to-currency
