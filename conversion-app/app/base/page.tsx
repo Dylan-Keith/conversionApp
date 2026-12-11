@@ -4,7 +4,7 @@
 import "./base.css";
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { units, prefix, calculate, timeUnits, distanceUnits } from "../fullUnit";
+import { units, prefix, calculate, timeUnits, distanceUnits, calcTemp, weightUnits } from "../fullUnit";
 
 export default function Base() {
 
@@ -24,6 +24,22 @@ export default function Base() {
 
     // ROC
     const [rocResult, setRocResult] = useState<number | null>(null);
+
+    // Temperature
+    const [tempValue, setTempValue] = useState("");
+    const [tempUnit, setTempUnit] = useState("C");
+    const [tempResult, setTempResult] = useState<{
+        Celsius: number;
+        Fahrenheit: number;
+        Kelvin: number;
+    } | null>(null);
+
+    // Weight
+    const [weightValue, setWeightValue] = useState("");
+    const [weightUnit, setWeightUnit] = useState("Base");
+    const [weightCategory, setWeightCategory] = useState("gram");
+    const [convertedWeight, setConvertedWeight] = useState<number | null>(null);
+    const [weightTargetUnit, setWeightTargetUnit] = useState("Base");
 
     function calculateRoc() {
         if (
@@ -67,6 +83,19 @@ export default function Base() {
 
             setConvertedDistance(answer);
         }
+
+        else if (category === "Weight") {
+            if (weightValue === "") return;
+
+            const answer = calculate(
+                weightValue,
+                "Base",
+                weightTargetUnit,
+                weightUnits
+            );
+
+            setConvertedWeight(answer);
+        }
     }
 
     return (
@@ -97,6 +126,12 @@ export default function Base() {
                         <li>
                             <button onClick={() => setCategory("Temperature")}>
                                 Temperature
+                            </button>
+                        </li>
+
+                        <li>
+                            <button onClick={() => setCategory("Weight")}>
+                                Weight
                             </button>
                         </li>
                     </ul>
@@ -234,17 +269,97 @@ export default function Base() {
                     {/* TEMPERATURE */}
 
                     {category === "Temperature" && (
-                        <h2>Temperature Conversion Options</h2>
+                        <>
+                            <h2>Temperature Conversion Options</h2>
+
+                            <label>Enter your temperature:</label>
+
+                            <input
+                                type="number"
+                                value={tempValue}
+                                onChange={(e) => setTempValue(e.target.value)}
+                            />
+
+                            <label>What unit are you using?</label>
+
+                            <select
+                                value={tempUnit}
+                                onChange={(e) => setTempUnit(e.target.value)}
+                            >
+                                <option value="C">Celsius</option>
+                                <option value="F">Fahrenheit</option>
+                                <option value="K">Kelvin</option>
+                            </select>
+
+                            <button
+                                onClick={() => {
+                                    if (tempValue !== "") {
+                                        setTempResult(calcTemp(Number(tempValue), tempUnit));
+                                    }
+                                }}
+                            >
+                                Calculate
+                            </button>
+
+                            {tempResult !== null && (
+                                <>
+                                    <label>
+                                        <input type="radio" name="temperature" value="Celsius" />
+                                        Celsius: {tempResult.Celsius}
+                                    </label>
+
+                                    <label>
+                                        <input type="radio" name="temperature" value="Fahrenheit" />
+                                        Fahrenheit: {tempResult.Fahrenheit}
+                                    </label>
+
+                                    <label>
+                                        <input type="radio" name="temperature" value="Kelvin" />
+                                        Kelvin: {tempResult.Kelvin}
+                                    </label>
+                                </>
+                            )}
+                        </>
                     )}
 
                     {category === "Weight" && (
-                        <h2>Weight Conversion Options</h2>
-                    )}
+                        <form onSubmit={handleCalculate}>
+                            <h2>Weight Conversion Options</h2>
 
-                    {category === "Equations" && (
-                        <h2>Equations</h2>
-                    )}
+                            <label>Enter your value:</label>
 
+                            <input
+                                type="number"
+                                value={weightValue}
+                                onChange={(e) => setWeightValue(e.target.value)}
+                            />
+
+                            <label>Convert from:</label>
+
+                            <select value={weightUnit} disabled>
+                                <option value="Base">Base (grams)</option>
+                            </select>
+
+                            <label>Convert to:</label>
+
+                            <select
+                                value={weightTargetUnit}
+                                onChange={(e) => setWeightTargetUnit(e.target.value)}
+                            >
+                                {Object.keys(weightUnits).map((unit) => (
+                                    <option key={unit} value={unit}>
+                                        {unit === "Base" ? "Grams (Base)" : unit}
+                                    </option>
+                                ))}
+                            </select>
+
+                            <button type="submit">Calculate</button>
+
+                            {convertedWeight !== null && (
+                                <p>Converted Weight: {convertedWeight}</p>
+                            )}
+                        </form>
+                    )}
                 </div>
             </main>
         </div>

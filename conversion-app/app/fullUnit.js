@@ -18,11 +18,15 @@ const units = {
     P: 1000000000000000,
 };
 
-const timeUnits = { 
-    ...units 
+const timeUnits = {
+    ...units
 };
-const distanceUnits = { 
-    ...units 
+const distanceUnits = {
+    ...units
+};
+
+const weightUnits = {
+    ...units
 };
 
 const prefix = {
@@ -48,5 +52,35 @@ function calculate(originalValue, originalUnit, targetUnit, unitType) {
         (unitType[originalUnit] / unitType[targetUnit]);
 }
 
+function calcTemp(tempInitial, originalUnit) {
 
-export { units, prefix, calculate, timeUnits, distanceUnits };
+    let tempCelsius;
+    let tempFahrenheit;
+    let tempKelvin;
+
+    if (originalUnit === "C") {
+        tempCelsius = tempInitial;
+        tempFahrenheit = (9 / 5) * tempCelsius + 32;
+        tempKelvin = tempCelsius + 273.15;
+    }
+
+    else if (originalUnit === "F") {
+        tempFahrenheit = tempInitial;
+        tempCelsius = (tempFahrenheit - 32) * (5 / 9);
+        tempKelvin = tempCelsius + 273.15;
+    }
+
+    else if (originalUnit === "K") {
+        tempKelvin = tempInitial;
+        tempCelsius = tempKelvin - 273.15;
+        tempFahrenheit = (9 / 5) * tempCelsius + 32;
+    }
+
+    return {
+        Celsius: tempCelsius,
+        Fahrenheit: tempFahrenheit,
+        Kelvin: tempKelvin
+    };
+}
+
+export { units, prefix, calculate, timeUnits, distanceUnits, weightUnits, calcTemp };
