@@ -12,6 +12,7 @@ h1{
 }
 h2{
     font-size: 1.5rem;
+    color:black;
 }
 
 
@@ -64,6 +65,7 @@ button{
     align-items: center;
     justify-content:center;
     padding-bottom: 2rem;
+    color:black;
 }
 #mapControls{
     display: flex;
@@ -75,10 +77,12 @@ button{
 #coords{
     min-width: 400px;
     max-width:700px;
+    color:black;
 }
 #destination{
     padding-top:5px;
     font-size: 1.5rem;
+    color:black;
 }
 #longitude{
     color:grey;
