@@ -1,0 +1,116 @@
+
+/* General page styling */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f1f5f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+}
+
+/* Main application container */
+#constants {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Main heading */
+#constants h1 {
+    font-size: 28px;
+    color: #0f172a;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #2563eb;
+    padding-bottom: 15px;
+}
+
+/* Section headings */
+#constants h2 {
+    color: #1d4ed8;
+    font-size: 22px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+/* Labels */
+#constants label {
+    display: block;
+    font-weight: 600;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+/* Dropdown menus */
+#constants select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Multiple selection dropdown */
+#constants select[multiple] {
+    min-height: 110px;
+}
+
+/* Dropdown focus */
+#constants select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Equation display */
+#constants .katex-display {
+    margin: 25px 0;
+    padding: 25px;
+    background-color: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+/* Buttons */
+#constants button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Button hover */
+#constants button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    #constants {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    #constants h1 {
+        font-size: 23px;
+    }
+
+    #constants h2 {
+        font-size: 19px;
+    }
+}
