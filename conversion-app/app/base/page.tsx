@@ -1,204 +1,252 @@
+
 "use client";
 
 import "./base.css";
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { units, prefix, calculate } from "../fullUnit";
-
-function convertTime(seconds: number, targetUnit: string): number {
-
-    switch(targetUnit) {
-        case "seconds":
-            return seconds;
-        case "minutes":
-            return seconds / 60;
-        case "hours":
-            return seconds / 3600;
-        case "days":
-            return seconds / 86400;
-        default:
-            return seconds;
-    }
-}
+import { units, prefix, calculate, timeUnits, distanceUnits } from "../fullUnit";
 
 export default function Base() {
 
     const [category, setCategory] = useState("");
-    const [value, setValue] = useState("");
-    const [timeUnit, setTimeUnit] = useState("seconds")
-    const [distanceUnit, setDistanceUnit] = useState("meters");
-    const [originalUnit, setOriginalUnit] = useState("Base");
+
+    // Time
+    const [timeUnit, setTimeUnit] = useState("Base");
+    const [timeValue, setTimeValue] = useState("");
+    const [convertedTime, setConvertedTime] = useState<number | null>(null);
+
+    // Distance
+    const [distanceValue, setDistanceValue] = useState("");
+    const [distanceUnit, setDistanceUnit] = useState("Base");
+    const [distanceCategory, setDistanceCategory] = useState("meter");
     const [targetUnit, setTargetUnit] = useState("c");
-    const [result, setResult] = useState<number | null>(null);
+    const [convertedDistance, setConvertedDistance] = useState<number | null>(null);
+
+    // ROC
+    const [rocResult, setRocResult] = useState<number | null>(null);
+
+    function calculateRoc() {
+        if (
+            convertedDistance === null ||
+            convertedTime === null ||
+            convertedTime === 0
+        ) {
+            return;
+        }
+
+        setRocResult(convertedDistance / convertedTime);
+    }
 
     function handleCalculate(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        let answer: number;
-
         if (category === "Time") {
-            answer = convertTime(Number(value), targetUnit);
-        } else{
-            answer = calculate(value, originalUnit, targetUnit);
+
+            if (timeValue === "") return;
+
+            const answer = calculate(
+                timeValue,
+                "Base",
+                timeUnit,
+                timeUnits
+            );
+
+            setConvertedTime(answer);
         }
 
-        setResult(answer);
+        else if (category === "Distance") {
+
+            if (distanceValue === "") return;
+
+            const answer = calculate(
+                distanceValue,
+                "Base",
+                targetUnit,
+                distanceUnits
+            );
+
+            setConvertedDistance(answer);
+        }
     }
 
-return(
-    <div>
-        <main>
-            <h1>Basic unit conversion</h1>
+    return (
+        <div>
+            <main>
+                <h1>Basic unit conversion</h1>
 
-            <nav>
-                <ul className="nav-menu">
-                    <li>
-                        <button onClick={() => setCategory("Time")}>
-                            Time
-                        </button>
-                    </li>
-                    <li>
-                        <button onClick={() => setCategory("Distance")}>
-                            Distance
-                        </button>
-                    </li>
-                    <li>
-                        <button onClick={() => setCategory("ROC")}>
-                            ROC
-                        </button>
-                    </li>
-                    <li>
-                        <button onClick={() => setCategory("Temperature")}>
-                            Temperature
-                        </button>
-                    </li>
-                </ul>
-            </nav>
+                <nav>
+                    <ul className="nav-menu">
+                        <li>
+                            <button onClick={() => setCategory("Time")}>
+                                Time
+                            </button>
+                        </li>
 
-        {/* User Options */}
+                        <li>
+                            <button onClick={() => setCategory("Distance")}>
+                                Distance
+                            </button>
+                        </li>
 
-        <div id="user_options">
-            {category === "" && (
-            <p>Select a conversion category</p>
-            )}
+                        <li>
+                            <button onClick={() => setCategory("ROC")}>
+                                ROC
+                            </button>
+                        </li>
 
-            {category === "Time" && (
-                <form onSubmit={handleCalculate}>
-                    <h2>Time Conversion</h2>
-                    
-                    <label>Enter your value:</label>
-                    <input
-                        type="number"
-                        value={value}
-                        onChange={(e) => setValue(e.target.value)}
-                    />
+                        <li>
+                            <button onClick={() => setCategory("Temperature")}>
+                                Temperature
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
 
-                    <label>Convert from:</label>
-                    <select
-                        value={originalUnit}
-                        onChange={(e) => setOriginalUnit(e.target.value)}>
-                            <option value="Base">Base (seconds)</option>
-                            <option value="minutes">Minutes</option>
-                            <option value="hours">Hours</option>
-                        </select>
+                {/* User Options */}
 
-                    <label>Convert to:</label>
-                    <select
-                        value={timeUnit}
-                        onChange={(e) => setTimeUnit(e.target.value)}>
-                            {(Object.keys(units) as Array<keyof typeof units>).map((unit) => (
-                                <option key={unit} value={unit}>
-                                    {prefix[unit] || "Base"}
-                                </option>
-                            ))}
-                        </select>
+                <div id="user_options">
 
-                    <button type="submit">Calculate</button>
-
-                    {result !== null && (
-                        <p>Result: {result}</p>
+                    {category === "" && (
+                        <p>Select a conversion category</p>
                     )}
 
-                </form>
-            )}
+                    {/* TIME */}
 
-            {category === "Distance" && (
-                <form onSubmit={handleCalculate}>
-                    <h2>Distance Conversion Options</h2>
+                    {category === "Time" && (
+                        <form onSubmit={handleCalculate}>
+                            <h2>Time Conversion</h2>
 
-                    <label>Which value do you need:</label>
-                    <select
-                        id="mainUnit"
-                        value={distanceUnit}
-                        onChange={(e) => setDistanceUnit(e.target.value)}
-                    >
+                            <label>Enter your value:</label>
 
-                        <option value="meter">Meters</option>
-                        <option value="" id="s">Imperial</option>
-                        <option value="hour" id="hr">Nautical Units</option>
+                            <input
+                                type="number"
+                                value={timeValue}
+                                onChange={(e) => setTimeValue(e.target.value)}
+                            />
 
-                    </select>
+                            <label>Convert from:</label>
 
-                    <label>Enter your value:</label>
-                    <input
-                        type="number"
-                        value={value}
-                        onChange={(e) => setValue(e.target.value)}
-                    />
+                            <select value="seconds" disabled>
+                                <option value="seconds">Seconds (Base)</option>
+                            </select>
 
-                    <label>Convert from:</label>
-                    <select
-                        value={originalUnit}
-                        onChange={(e) => setOriginalUnit(e.target.value)}>
-                            <option value="Base">Base (meters)</option>
-                        </select>
+                            <label>Convert to:</label>
 
-                    <label>Convert to:</label>
-                    <select
-                        value={targetUnit}
-                        onChange={(e) => setTargetUnit(e.target.value)}>
-                            {(Object.keys(units) as Array<keyof typeof units>).map((unit) => (
-                                <option key={unit} value={unit}>
-                                    {prefix[unit] || "Base"}
-                                </option>
-                            ))}
-                        </select>
+                            <select
+                                value={timeUnit}
+                                onChange={(e) => setTimeUnit(e.target.value)}
+                            >
+                                {Object.keys(timeUnits).map((unit) => (
+                                    <option key={unit} value={unit}>
+                                        {unit}
+                                    </option>
+                                ))}
+                            </select>
 
-                    <button type="submit">Calculate</button>
+                            <button type="submit">Calculate</button>
 
-                    {result !== null && (
-                        <p>Result: {result}</p>
+                            {convertedTime !== null && (
+                                <p>Converted Time: {convertedTime}</p>
+                            )}
+
+                        </form>
                     )}
-                </form>
-            )}
 
-            {category === "ROC" && (
-                <>
-                    <h2>ROC Conversion Options</h2>
+                    {/* DISTANCE */}
 
-                    <p>Distance: {distanceUnit}</p>
+                    {category === "Distance" && (
+                        <form onSubmit={handleCalculate}>
+                            <h2>Distance Conversion Options</h2>
 
-                    <p>Time: {timeUnit}</p>
-                    
-                    <p>
-                        Your Rate: {distanceUnit} / {timeUnit}
-                    </p>
-                </>
-            )}
+                            <label>Which value do you need:</label>
 
-            {category === "Temperature" && (
-                <h2>Temperature Conversion Options</h2>
-            )}
+                            <select
+                                id="mainUnit"
+                                value={distanceCategory}
+                                onChange={(e) => setDistanceCategory(e.target.value)}
+                            >
+                                <option value="meter">Meters</option>
+                                <option value="imperial">Imperial</option>
+                                <option value="nautical">Nautical Units</option>
+                            </select>
 
-            {category === "Weight" && (
-                <h2>Temperature Conversion Options</h2>
-            )}
+                            <label>Enter your value:</label>
 
-            {category === "Equations" && (
-                <h2>Temperature Conversion Options</h2>
-            )}
+                            <input
+                                type="number"
+                                value={distanceValue}
+                                onChange={(e) => setDistanceValue(e.target.value)}
+                            />
+
+                            <label>Convert from:</label>
+
+                            <select
+                                value={distanceUnit}
+                                onChange={(e) => setDistanceUnit(e.target.value)}
+                            >
+                                <option value="Base">Base (meters)</option>
+                            </select>
+
+                            <label>Convert to:</label>
+
+                            <select
+                                value={targetUnit}
+                                onChange={(e) => setTargetUnit(e.target.value)}
+                            >
+                                {(Object.keys(distanceUnits) as Array<keyof typeof distanceUnits>).map((unit) => (
+                                    <option key={unit} value={unit}>
+                                        {prefix[unit] || "Base"}
+                                    </option>
+                                ))}
+                            </select>
+
+                            <button type="submit">Calculate</button>
+
+                            {convertedDistance !== null && (
+                                <p>Converted Distance: {convertedDistance}</p>
+                            )}
+
+                        </form>
+                    )}
+
+                    {/* RATE OF CHANGE */}
+
+                    {category === "ROC" && (
+                        <>
+                            <h2>ROC Conversion Options</h2>
+
+                            <p>Converted Distance: {convertedDistance}</p>
+
+                            <p>Converted Time: {convertedTime}</p>
+
+                            <button onClick={calculateRoc}>
+                                Calculate ROC
+                            </button>
+
+                            {rocResult !== null && (
+                                <p>
+                                    Your Rate: {rocResult}
+                                </p>
+                            )}
+                        </>
+                    )}
+
+                    {/* TEMPERATURE */}
+
+                    {category === "Temperature" && (
+                        <h2>Temperature Conversion Options</h2>
+                    )}
+
+                    {category === "Weight" && (
+                        <h2>Weight Conversion Options</h2>
+                    )}
+
+                    {category === "Equations" && (
+                        <h2>Equations</h2>
+                    )}
+
+                </div>
+            </main>
         </div>
-        </main>
-    </div>
-);
+    );
 }
