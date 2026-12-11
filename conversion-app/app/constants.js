@@ -27,7 +27,6 @@ const constants = {
         unit: "m/s²"
     }
 
-    
 }
 
 export{ constants };
